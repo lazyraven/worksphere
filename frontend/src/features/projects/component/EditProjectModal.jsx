@@ -1,13 +1,13 @@
 const EditProjectModal = ({isOpen, onClose, project, onProjectUpdated}) => {
     if (!isOpen) {
-        return null
+        return null;
     }
 
     return (
         <div className="modal-overlay">
-            <div className="model-content"
+            <div className="modal-content"
                 role="dialog"
-                aria-modal='true'
+                aria-modal="true"
                 aria-labelledby="edit-project-title"
             >
                 <div className="modal-header">
@@ -25,7 +25,7 @@ const EditProjectModal = ({isOpen, onClose, project, onProjectUpdated}) => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default EditProjectModal;

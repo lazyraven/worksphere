@@ -97,7 +97,7 @@ console.log("user", user)
                 <button type='button' onClick={() =>setIsEditModalOpen(true)}>
                     Edit Project 
                 </button>
-                <button className='delete-project-btn' type='button' onClick={() => console.log('Delete project')}>
+                <button className="delete-project-btn"type='button' onClick={() => console.log('Delete project')}>
                     Delete Project
                 </button>
             </div>)}
@@ -119,7 +119,7 @@ console.log("user", user)
             />
 
         </div>
-    )
+    );
 
-}
+};
 export default ProjectDetails;
