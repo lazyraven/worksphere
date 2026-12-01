@@ -1,6 +1,6 @@
 
 
-const DeleteProjectModal = (({ isOpen, onClose, project, onConfirm }) => {
+const DeleteProjectModal = (({ isOpen, onClose, project, onConfirm, deleting, deleteError }) => {
     if (!isOpen) {
         return null;
     }
@@ -22,9 +22,12 @@ const DeleteProjectModal = (({ isOpen, onClose, project, onConfirm }) => {
                     This action cannot be undone.
                 </p>
 
+                {deleteError && (<p className='api-error' role="alert">{deleteError}</p>)}
                 <div className="modal-actions">
-                    <button type="button" onClick={onClose}>Cancel</button>
-                    <button type="button" className="delete-project-btn" onClick={onConfirm}>Delete Project</button>
+                    <button type="button" onClick={onClose} disabled={deleting}>Cancel</button>
+                    <button type="button" className="delete-project-btn" onClick={onConfirm}
+                    disabled={deleting}
+                    >{deleting ? 'Deleting...' : 'Delete Project'}</button>
                 </div>
             </div>
         </div>

@@ -334,3 +334,9 @@
   border-radius: 6px;
   font-size: 14px;
 }
+
+.delete-project-btn:disabled,
+.modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

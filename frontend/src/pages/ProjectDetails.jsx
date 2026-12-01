@@ -148,10 +148,10 @@ console.log("user", user)
             onClose={()=> setIsDeleteModalOpen(false)}
             project={project}
             onConfirm={handleDeleteProject}
+            deleting={deleting}
+            deleteError={deleteError}
             />
-            {
-                deleteError && (<p className='api-error'>{deleteError}</p>)
-            }
+       
         </div>
     );
 
