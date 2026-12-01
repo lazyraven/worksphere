@@ -30,6 +30,10 @@ const EditProjectModal = ({ isOpen, onClose, project, onProjectUpdated }) => {
         return null;
     };
 
+    const hasChange = formData.name.trim() !== project.name ||
+        formData.description.trim() !== (project.description || '') ||
+        formData.status !== project.status;
+
     const handleChange = (event) => {
         console.log("event", event);
         const { name, value } = event.target;
@@ -59,6 +63,11 @@ const EditProjectModal = ({ isOpen, onClose, project, onProjectUpdated }) => {
         }
         console.log('Validated project data:', formData);
 
+        // This closes the modal without calling the backend when nothing has changed.
+        if (!hasChange) {
+            onClose();
+            return;
+        }
         try {
             setSaving(true);
             setApiError('');
@@ -68,7 +77,7 @@ const EditProjectModal = ({ isOpen, onClose, project, onProjectUpdated }) => {
                 description: formData.description.trim(),
                 status: formData.status
             }
-            const response = await apiRequest(`/projects/${project._ids}`,
+            const response = await apiRequest(`/projects/${project._id}`,
                 {
                     method: 'PATCH',
                     body: JSON.stringify(payload)
@@ -133,10 +142,9 @@ const EditProjectModal = ({ isOpen, onClose, project, onProjectUpdated }) => {
                         <button type="button" onClick={onClose} disabled={saving}>
                             Cancel
                         </button>
-                        <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save Changes'}</button>
+                        <button type="submit" disabled={saving || !hasChange}>{saving ? 'Saving...' : 'Save Changes'}</button>
                     </div>
                 </form>
-
             </div>
         </div>
     );
