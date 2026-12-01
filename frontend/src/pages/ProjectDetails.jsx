@@ -5,6 +5,8 @@ import ProjectOverview from '../features/projects/component/projectOverview.jsx'
 import ProjectMembers from '../features/projects/component/ProjectMembers.jsx';
 import {useAuth} from '../hooks/useAuth.js';
 import EditProjectModal from '../features/projects/component/EditProjectModal.jsx';
+import DeleteProjectModal from '../features/projects/component/DeleteProjectModal.jsx';
+import {useNavigate} from 'react-router-dom';
 
 function ProjectDetails() {
     const { projectId } = useParams();
@@ -14,6 +16,10 @@ function ProjectDetails() {
     const isValidProjectId = /^[0-9a-fA-F]{24}$/.test(projectId);
     const {user} = useAuth();
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState('');
+    const navigate = useNavigate();
 
     const fetchProject = async () => {
         try {
@@ -27,6 +33,25 @@ function ProjectDetails() {
             );
         } finally {
             setLoading(false)
+        }
+    }
+
+      const handleDeleteProject = async () => {
+        if(deleting) return;
+
+        try {
+            setDeleting(true);
+            setDeleteError('');
+             await apiRequest(`/projects/${project._id}`,
+                {
+                    method: 'DELETE',
+                }
+            )
+            navigate('/projects')
+        } catch (error) {
+            setDeleteError(error.message || 'Failed to delete project');
+        } finally {
+            setDeleteError('');
         }
     }
 
@@ -97,7 +122,7 @@ console.log("user", user)
                 <button type='button' onClick={() =>setIsEditModalOpen(true)}>
                     Edit Project 
                 </button>
-                <button className="delete-project-btn"type='button' onClick={() => console.log('Delete project')}>
+                <button className="delete-project-btn" type='button' onClick={() => setIsDeleteModalOpen(true)}>
                     Delete Project
                 </button>
             </div>)}
@@ -118,6 +143,15 @@ console.log("user", user)
                 }}
             />
 
+            <DeleteProjectModal 
+            isOpen={isDeleteModalOpen}
+            onClose={()=> setIsDeleteModalOpen(false)}
+            project={project}
+            onConfirm={handleDeleteProject}
+            />
+            {
+                deleteError && (<p className='api-error'>{deleteError}</p>)
+            }
         </div>
     );
 
