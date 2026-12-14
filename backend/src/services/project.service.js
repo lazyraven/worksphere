@@ -19,12 +19,17 @@ const escapeRegex = (value)=>{
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 export const getAllProject = async (userId, filters={}) => {
-    const {search, status} = filters;
+    const {search, status, sortBy, order} = filters;
     const allowedStatuses = [
         'planning',
         'active',
         'on-hold',
         'completed',
+    ]
+    const allowedSortFields = [
+        'createdAt',
+        'updatedAt',
+        'name'
     ]
 
     // Always restrict results to projects the user can access
@@ -57,10 +62,16 @@ export const getAllProject = async (userId, filters={}) => {
         }
         query.status = normalizedStatus;
     }
+
+    const normalizedSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'createdAt'
+    const normalizedOrder = order === 'asc' ? 1 : -1;
+    const sortOptions =  {
+        [normalizedSortBy]: normalizedOrder
+    }
     const projects = await Project.find(query)
         .populate('owner', 'name email avatar')
         .populate('members', 'name email avatar')
-        .sort({ createdAt: -1 })
+        .sort(sortOptions)
 
     return projects;
 }
