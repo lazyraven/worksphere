@@ -65,12 +65,45 @@ const Projects = () => {
     }
 
     useEffect(() => {
-        fetchProjects({
-            search:debounceSearch,
-            status,
-            sortBy,
-            order,
-        });
+        const controller = new AbortController();
+        const loadProjects = async () => {
+            try {
+                setLoading(true);
+                setError('');
+                const queryString = buildProjectQueryParams({
+                    search: debounceSearch,
+                    status,
+                    sortBy,
+                    order
+                })
+
+                const response = await apiRequest(`/projects?${queryString}`,
+                    {
+                        signal: controller.signal
+                    }
+                );
+                setProjects(response.data);
+            } catch (error) {
+                if (error.name == 'AbortError') {
+                    return;
+                }
+                setError(error.message || 'Failed fetch projects')
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            }
+        }
+        loadProjects();
+        // fetchProjects({
+        //     search:debounceSearch,
+        //     status,
+        //     sortBy,
+        //     order,
+        // });
+        return () => {
+            controller.abort();
+        };
     }, [debounceSearch, status, sortBy, order]);
 
     const handleResetFilters  = ()=>{
