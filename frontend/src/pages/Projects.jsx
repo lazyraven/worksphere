@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../services/api';
 import ProjectCard from '../features/projects/component/ProjectCard'
 import CreateProjectModal from '../features/projects/component/CreateProjectModal';
-
+import ProjectFilters from '../features/projects/component/ProjectFilters';
+import {buildProjectQueryParams} from '../features/projects/utils/projectQueryParams'
 // const projects = [
 //     { id: 1, name: 'Worksphere Dashboard' },
 //     { id: 2, name: 'Customer Portal' },
@@ -17,13 +18,32 @@ const Projects = () => {
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+    const [search, setSearch] = useState('')
+    const [status, setStatus] = useState('');
+    const [sortBy, setSortBy] = useState('createdAt')
+    const [order, setOrder] = useState('desc')
 
-    const fetchProjects = async () => {
+    // console.log(
+    //     buildProjectQueryParams({
+    //         search: 'dashboard',
+    //         status: 'active',
+    //         sortBy: 'name',
+    //         order: 'asc',
+    //     })
+    // );
+    //     console.log(buildProjectQueryParams({
+    //   search: '',
+    //   status: '',
+    // }));
+    
+    const fetchProjects = async (filters={}) => {
         try {
             setLoading(true);
             setError('')
-            const response = await apiRequest('/projects');
+            const queryString = buildProjectQueryParams(filters);
+
+            const response = await apiRequest(`/projects?${queryString}`);
             setProjects(response.data);
 
         } catch (error) {
@@ -43,11 +63,34 @@ const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     }
 
     useEffect(() => {
-        fetchProjects();
-    }, []);
+        fetchProjects({
+            search,
+            status,
+            sortBy,
+            order,
+        });
+    }, [search, status, sortBy, order]);
+
+    const handleResetFilters  = ()=>{
+        setSearch('');
+        setStatus('')
+        setSortBy('createdAt');
+        setSearch('desc')
+    }
 
     return (
         <div>
+            <ProjectFilters
+                search={search}
+                onSearchChange={setSearch}
+                status={status}
+                onStatusChange={setStatus}
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+                order={order}
+                onOrderChange={setOrder}
+                onReset={handleResetFilters}
+            />
             {!loading && !error && projects.length > 0 && (
                 <div className="projects-grid">
                     {projects.map((project) =>
