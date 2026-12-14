@@ -4,7 +4,9 @@ import { apiRequest } from '../services/api';
 import ProjectCard from '../features/projects/component/ProjectCard'
 import CreateProjectModal from '../features/projects/component/CreateProjectModal';
 import ProjectFilters from '../features/projects/component/ProjectFilters';
-import {buildProjectQueryParams} from '../features/projects/utils/projectQueryParams'
+import {buildProjectQueryParams} from '../features/projects/utils/projectQueryParams';
+import useDebounce from '../hooks/useDebounce';
+
 // const projects = [
 //     { id: 1, name: 'Worksphere Dashboard' },
 //     { id: 2, name: 'Customer Portal' },
@@ -23,7 +25,7 @@ const Projects = () => {
     const [status, setStatus] = useState('');
     const [sortBy, setSortBy] = useState('createdAt')
     const [order, setOrder] = useState('desc')
-
+    const debounceSearch = useDebounce(search, 400);
     // console.log(
     //     buildProjectQueryParams({
     //         search: 'dashboard',
@@ -64,12 +66,12 @@ const Projects = () => {
 
     useEffect(() => {
         fetchProjects({
-            search,
+            search:debounceSearch,
             status,
             sortBy,
             order,
         });
-    }, [search, status, sortBy, order]);
+    }, [debounceSearch, status, sortBy, order]);
 
     const handleResetFilters  = ()=>{
         setSearch('');
