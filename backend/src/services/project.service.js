@@ -19,7 +19,13 @@ const escapeRegex = (value)=>{
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 export const getAllProject = async (userId, filters={}) => {
-    const {search} = filters;
+    const {search, status} = filters;
+    const allowedStatuses = [
+        'planning',
+        'active',
+        'on-hold',
+        'completed',
+    ]
 
     // Always restrict results to projects the user can access
     const query = {
@@ -40,6 +46,16 @@ export const getAllProject = async (userId, filters={}) => {
                 ]
             }
         ]
+    }
+
+    if (status && status.trim()) {
+        const normalizedStatus = status.trim().toLowerCase();
+        if (!allowedStatuses.includes(normalizedStatus)) {
+            const error = new Error('Invalid project status');
+            error.statusCode = 400;
+            throw error;
+        }
+        query.status = normalizedStatus;
     }
     const projects = await Project.find(query)
         .populate('owner', 'name email avatar')
