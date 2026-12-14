@@ -113,8 +113,43 @@ const Projects = () => {
         setSearch('desc')
     }
 
+
     return (
         <div>
+              {!loading && !error && (
+                <p>Showing {projects.length}{' '}
+                {projects.length === 1 ? 'project' : 'projects'}
+                </p>
+            )}
+            {projects.length === 0 && !loading && !error && (
+                <div className="empty-state">
+                    {debounceSearch || status ? <>
+                        {projects.length === 0 && (<p>No projects found.</p>)}
+                        <button onClick={handleResetFilters}>Clear Filters</button>
+                    </> :
+                        <>
+                            <h3>No projects yet</h3>
+                            <p>Create your first project to get started.</p>
+                            <button onClick={() => setIsCreateModalOpen(true)}>
+                                Create Project
+                            </button>
+                        </>
+                    }
+                </div>
+            )
+            }
+
+            {error && !loading && (
+                <div className="error-state" role='alert'>
+                    <p>{error}</p>
+                    <button onClick={() => fetchProjects({
+                        search: debounceSearch,
+                        status,
+                        sortBy,
+                        order
+                    })}>Try Again</button>
+                </div>
+            )}
             <ProjectFilters
                 search={search}
                 onSearchChange={setSearch}
