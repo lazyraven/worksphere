@@ -20,9 +20,14 @@ export const createProject = async (req, res, next) => {
 }
 
 export const getAllProject = async (req, res, next) => {
-    const userId = req.userId;
-    const projects = await getAllProjectsService(userId);
     try {
+        const userId = req.userId;
+        const {search, status, sortBy, order} = req.query;
+        const filters = {
+            search, status, sortBy, order
+        }
+
+        const projects = await getAllProjectsService(userId, filters);
         return res.status(200).json({
             success: true,
             message: 'Projects fetched successfully',

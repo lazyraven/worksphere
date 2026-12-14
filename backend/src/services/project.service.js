@@ -15,13 +15,33 @@ export const createProject = async (userId, projectData) => {
     return project;
 }
 
-export const getAllProject = async (userId) => {
-    const projects = await Project.find({
+const escapeRegex = (value)=>{
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+export const getAllProject = async (userId, filters={}) => {
+    const {search} = filters;
+
+    // Always restrict results to projects the user can access
+    const query = {
         $or: [
-            { owner: userId },
-            { members: userId }
+            {owner: userId},
+            {members: userId},
+        ],
+    }
+
+    // Apply text search when a search term is provided
+    if(search && search.trim()){
+        const searchTerm = escapeRegex(search.trim());
+        query.$and = [
+            {
+                $or:[
+                    {name: {$regex: searchTerm, $options: 'i'}},
+                    {description:{$regex: searchTerm, $options: 'i'}}
+                ]
+            }
         ]
-    })
+    }
+    const projects = await Project.find(query)
         .populate('owner', 'name email avatar')
         .populate('members', 'name email avatar')
         .sort({ createdAt: -1 })
