@@ -21,13 +21,14 @@ export async function apiRequest(endPoint, options = {}) {
                     Authorization: `Bearer ${token}`
                 })
             },
+            signal: options.signal
         }
     );
     const data = await response.json();
 
     if (!response.ok) {
         throw new Error(
-            data.message || 'Something went wrong'
+            data.message || 'API request failed'
         );
     }
     return data;

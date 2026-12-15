@@ -15,16 +15,63 @@ export const createProject = async (userId, projectData) => {
     return project;
 }
 
-export const getAllProject = async (userId) => {
-    const projects = await Project.find({
+const escapeRegex = (value)=>{
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+export const getAllProject = async (userId, filters={}) => {
+    const {search, status, sortBy, order} = filters;
+    const allowedStatuses = [
+        'planning',
+        'active',
+        'on-hold',
+        'completed',
+    ]
+    const allowedSortFields = [
+        'createdAt',
+        'updatedAt',
+        'name'
+    ]
+
+    // Always restrict results to projects the user can access
+    const query = {
         $or: [
-            { owner: userId },
-            { members: userId }
+            {owner: userId},
+            {members: userId},
+        ],
+    }
+
+    // Apply text search when a search term is provided
+    if(search && search.trim()){
+        const searchTerm = escapeRegex(search.trim());
+        query.$and = [
+            {
+                $or:[
+                    {name: {$regex: searchTerm, $options: 'i'}},
+                    {description:{$regex: searchTerm, $options: 'i'}}
+                ]
+            }
         ]
-    })
+    }
+
+    if (status && status.trim()) {
+        const normalizedStatus = status.trim().toLowerCase();
+        if (!allowedStatuses.includes(normalizedStatus)) {
+            const error = new Error('Invalid project status');
+            error.statusCode = 400;
+            throw error;
+        }
+        query.status = normalizedStatus;
+    }
+
+    const normalizedSortBy = allowedSortFields.includes(sortBy) ? sortBy : 'createdAt'
+    const normalizedOrder = order === 'asc' ? 1 : -1;
+    const sortOptions =  {
+        [normalizedSortBy]: normalizedOrder
+    }
+    const projects = await Project.find(query)
         .populate('owner', 'name email avatar')
         .populate('members', 'name email avatar')
-        .sort({ createdAt: -1 })
+        .sort(sortOptions)
 
     return projects;
 }

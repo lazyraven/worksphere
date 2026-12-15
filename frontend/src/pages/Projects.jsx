@@ -3,6 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../services/api';
 import ProjectCard from '../features/projects/component/ProjectCard'
 import CreateProjectModal from '../features/projects/component/CreateProjectModal';
+import ProjectFilters from '../features/projects/component/ProjectFilters';
+import {buildProjectQueryParams} from '../features/projects/utils/projectQueryParams';
+import useDebounce from '../hooks/useDebounce';
 
 // const projects = [
 //     { id: 1, name: 'Worksphere Dashboard' },
@@ -17,13 +20,32 @@ const Projects = () => {
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-
-    const fetchProjects = async () => {
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+    const [search, setSearch] = useState('')
+    const [status, setStatus] = useState('');
+    const [sortBy, setSortBy] = useState('createdAt')
+    const [order, setOrder] = useState('desc')
+    const debounceSearch = useDebounce(search, 400);
+    // console.log(
+    //     buildProjectQueryParams({
+    //         search: 'dashboard',
+    //         status: 'active',
+    //         sortBy: 'name',
+    //         order: 'asc',
+    //     })
+    // );
+    //     console.log(buildProjectQueryParams({
+    //   search: '',
+    //   status: '',
+    // }));
+    
+    const fetchProjects = async (filters={}) => {
         try {
             setLoading(true);
             setError('')
-            const response = await apiRequest('/projects');
+            const queryString = buildProjectQueryParams(filters);
+
+            const response = await apiRequest(`/projects?${queryString}`);
             setProjects(response.data);
 
         } catch (error) {
@@ -43,11 +65,102 @@ const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     }
 
     useEffect(() => {
-        fetchProjects();
-    }, []);
+        const controller = new AbortController();
+        const loadProjects = async () => {
+            try {
+                setLoading(true);
+                setError('');
+                const queryString = buildProjectQueryParams({
+                    search: debounceSearch,
+                    status,
+                    sortBy,
+                    order
+                })
+
+                const response = await apiRequest(`/projects?${queryString}`,
+                    {
+                        signal: controller.signal
+                    }
+                );
+                setProjects(response.data);
+            } catch (error) {
+                if (error.name == 'AbortError') {
+                    return;
+                }
+                setError(error.message || 'Failed fetch projects')
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
+            }
+        }
+        loadProjects();
+        // fetchProjects({
+        //     search:debounceSearch,
+        //     status,
+        //     sortBy,
+        //     order,
+        // });
+        return () => {
+            controller.abort();
+        };
+    }, [debounceSearch, status, sortBy, order]);
+
+    const handleResetFilters  = ()=>{
+        setSearch('');
+        setStatus('')
+        setSortBy('createdAt');
+        setSearch('desc')
+    }
+
 
     return (
         <div>
+              {!loading && !error && (
+                <p>Showing {projects.length}{' '}
+                {projects.length === 1 ? 'project' : 'projects'}
+                </p>
+            )}
+            {projects.length === 0 && !loading && !error && (
+                <div className="empty-state">
+                    {debounceSearch || status ? <>
+                        {projects.length === 0 && (<p>No projects found.</p>)}
+                        <button onClick={handleResetFilters}>Clear Filters</button>
+                    </> :
+                        <>
+                            <h3>No projects yet</h3>
+                            <p>Create your first project to get started.</p>
+                            <button onClick={() => setIsCreateModalOpen(true)}>
+                                Create Project
+                            </button>
+                        </>
+                    }
+                </div>
+            )
+            }
+
+            {error && !loading && (
+                <div className="error-state" role='alert'>
+                    <p>{error}</p>
+                    <button onClick={() => fetchProjects({
+                        search: debounceSearch,
+                        status,
+                        sortBy,
+                        order
+                    })}>Try Again</button>
+                </div>
+            )}
+            <ProjectFilters
+                search={search}
+                onSearchChange={setSearch}
+                status={status}
+                onStatusChange={setStatus}
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+                order={order}
+                onOrderChange={setOrder}
+                onReset={handleResetFilters}
+            />
             {!loading && !error && projects.length > 0 && (
                 <div className="projects-grid">
                     {projects.map((project) =>
