@@ -88,7 +88,7 @@ export const getAllProject = async (userId, filters={}) => {
     return {
         projects,
         pagination: {
-            currentPages: page,
+            currentPage: page,
             totalPages,
             totalProjects,
             limit,

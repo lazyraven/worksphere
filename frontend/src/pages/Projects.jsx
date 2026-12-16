@@ -6,6 +6,7 @@ import CreateProjectModal from '../features/projects/component/CreateProjectModa
 import ProjectFilters from '../features/projects/component/ProjectFilters';
 import {buildProjectQueryParams} from '../features/projects/utils/projectQueryParams';
 import useDebounce from '../hooks/useDebounce';
+import ProjectPagination from '../features/projects/component/ProjectPagination';
 
 // const projects = [
 //     { id: 1, name: 'Worksphere Dashboard' },
@@ -26,6 +27,17 @@ const Projects = () => {
     const [sortBy, setSortBy] = useState('createdAt')
     const [order, setOrder] = useState('desc')
     const debounceSearch = useDebounce(search, 400);
+    const [page, setPage] = useState(1);
+    const [limit, setLimit] = useState(10)
+
+    const [pagination, setPagination] = useState({
+        currentPage:1,
+        totalPages:0,
+        totalProjects:0,
+        limit:10,
+        hasNextPage:false,
+        hasPreviousPage:false
+    })
     // console.log(
     //     buildProjectQueryParams({
     //         search: 'dashboard',
@@ -46,7 +58,10 @@ const Projects = () => {
             const queryString = buildProjectQueryParams(filters);
 
             const response = await apiRequest(`/projects?${queryString}`);
-            setProjects(response.data);
+            const result = response.data; 
+            console.log("result", result)
+            setProjects(result.projects);// backend changes so we updated this..while adding pagination in backend query
+            setPagination(result.pagination);
 
         } catch (error) {
             setError(error.message || 'Failed to fetch projects')
@@ -74,7 +89,9 @@ const Projects = () => {
                     search: debounceSearch,
                     status,
                     sortBy,
-                    order
+                    order,
+                    page,
+                    limit
                 })
 
                 const response = await apiRequest(`/projects?${queryString}`,
@@ -82,7 +99,10 @@ const Projects = () => {
                         signal: controller.signal
                     }
                 );
-                setProjects(response.data);
+                 const result = response.data; 
+                console.log("result", result)
+                setProjects(result.projects);
+                setPagination(result.pagination)
             } catch (error) {
                 if (error.name == 'AbortError') {
                     return;
@@ -104,7 +124,7 @@ const Projects = () => {
         return () => {
             controller.abort();
         };
-    }, [debounceSearch, status, sortBy, order]);
+    }, [debounceSearch, status, sortBy, order, page, limit]);
 
     const handleResetFilters  = ()=>{
         setSearch('');
@@ -113,7 +133,29 @@ const Projects = () => {
         setSearch('desc')
     }
 
+    const handleSearchChange = (value) => {
+        setSearch(value);
+        setPage(1);
+    }
+    const handleStatusChange = (value) => {
+        setStatus(value);
+        setPage(1);
+    }
+    const handleSortByChange = (value) => {
+        setSortBy(value);
+        setPage(1);
+    }
+    const handleOrderChange = (value) => {
+        setOrder(value);
+        setPage(1);
+    }
 
+    const handlePageChange = (newPage) => {
+        if (newPage < 1 || newPage > pagination.totalPages) {
+            return;
+        }
+        setPage(newPage)
+    }
     return (
         <div>
               {!loading && !error && (
@@ -152,13 +194,13 @@ const Projects = () => {
             )}
             <ProjectFilters
                 search={search}
-                onSearchChange={setSearch}
                 status={status}
-                onStatusChange={setStatus}
                 sortBy={sortBy}
-                onSortChange={setSortBy}
                 order={order}
-                onOrderChange={setOrder}
+                onSearchChange={handleSearchChange}
+                onStatusChange={handleStatusChange}
+                onSortChange={handleSortByChange}
+                onOrderChange={handleOrderChange}
                 onReset={handleResetFilters}
             />
             {!loading && !error && projects.length > 0 && (
@@ -170,6 +212,13 @@ const Projects = () => {
                         />
                     )}
                 </div>
+            )}
+
+            {projects.length > 0 && (
+                <ProjectPagination
+                    pagination={pagination}
+                    onPageChange={handlePageChange}
+                />
             )}
             <div className='projects-page'>
                 <div className="projects-headers">
