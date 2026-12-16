@@ -47,7 +47,7 @@ export const getAllProject = async (req, res, next) => {
         return res.status(200).json({
             success: true,
             message: 'Projects fetched successfully',
-            count: projects.length,
+            // count: projects.length,
             data: projects
         })
     } catch (err) {
