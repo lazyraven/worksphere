@@ -127,9 +127,9 @@ const CreateProjectModal = ({ isOpen, onClose, onProjectCreated }) => {
                         </div>
                     </div>
                     <div className="project-modal-footer">
-                        <button type="button" onClick={onClose} disabled={saving}>
+                        <button className="cancel-btn" type="button" onClick={onClose} disabled={saving}>
                             Cancel</button>
-                        <button type='submit' disabled={saving}>
+                        <button className="create-btn" type='submit' disabled={saving}>
                              {saving ? 'Creating....' : 'Create Project'} </button>
                     </div>
 

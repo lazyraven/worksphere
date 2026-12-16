@@ -102,32 +102,18 @@ console.log("user", user)
     console.log("isOwner", isOwner)
     return (
         <div>
+            <div className="project-details-header">
             <h1>Project Details</h1>
-            <p>Project ID: {projectId}</p>
-
-            <div className="project-details-page">
-                <h1>{project.name}</h1>
-
-                <p>{project.description || 'No description provided.'}</p>
-
-                <p>Status: {project.status}</p>
-
-                <p>Owner: {project.owner?.name || 'Unknown'}</p>
-
-                <p>Created: {''}
-                    {project.createdAt ? new Date(project.createdAt).toLocaleDateString() : 'unavailable'}
-                </p>
-            </div>
             {isOwner && (<div className="project-actions">
-                <button type='button' onClick={() =>setIsEditModalOpen(true)}>
+                <button type='button' className="btn-edit" onClick={() =>setIsEditModalOpen(true)}>
                     Edit Project 
                 </button>
                 <button className="delete-project-btn" type='button' onClick={() => setIsDeleteModalOpen(true)}>
                     Delete Project
                 </button>
             </div>)}
+            </div>
 
-           
             <ProjectOverview project = {project}/>
             <ProjectMembers members={project.members || []}
             ownerId={project.owner?._id}

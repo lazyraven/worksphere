@@ -139,10 +139,12 @@ const EditProjectModal = ({ isOpen, onClose, project, onProjectUpdated }) => {
                     </div>
                     {/* <div className="modal-actions"> */}
                     <div className="project-modal-footer">
-                        <button type="button" onClick={onClose} disabled={saving}>
+                        <button type="button"  onClick={onClose} disabled={saving}>
                             Cancel
                         </button>
-                        <button type="submit" disabled={saving || !hasChange}>{saving ? 'Saving...' : 'Save Changes'}</button>
+                        <button type="submit" className={saving || !hasChange ? 'create-btn disabled' : 'create-btn'} disabled={saving || !hasChange}>
+                            {saving ? 'Saving...' : 'Save Changes'}
+                        </button>
                     </div>
                 </form>
             </div>

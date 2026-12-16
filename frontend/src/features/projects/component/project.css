@@ -128,7 +128,28 @@
 .project-modal-footer {
   display: flex;
   justify-content: flex-end;
+  gap: 12px;
 }
+.create-btn {
+  background: #2563EB;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.create-btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #F3F4F6 ;
+  color: #374151;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+}
+
 
 /* create project form */
 .form-group {
@@ -293,6 +314,13 @@
   cursor: pointer;
 }
 
+.project-details-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
 /* Edit-delete project */
 .project-actions {
   display: flex;
@@ -307,9 +335,28 @@
   cursor: pointer;
 }
 
+.btn-edit {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-edit:hover {
+  background-color: #DBEAFE;
+}
+
 .delete-project-btn {
   background: #fee2e2;
   color: #991b1b;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+.delete-project-btn:hover {
+  background: #fca5a5;
 }
 /* For Edit project modal */
 .modal-content {
@@ -335,10 +382,47 @@
   font-size: 14px;
 }
 
+/* delete modal css */
+#delete-project-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+#delete-project-description {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+}
+
 .delete-project-btn:disabled,
 .modal-actions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* project filters css */
+.project-filters{
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.project-filters button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #6c757d; /* Neutral gray */
+  color: #ffffff;            /* White text */
 }
 
 /* pagination - css */
