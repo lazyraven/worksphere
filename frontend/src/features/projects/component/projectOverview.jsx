@@ -1,4 +1,4 @@
-const ProjectOverview = ({project})=>{
+const ProjectOverview = ({ project }) => {
     const {
         name,
         description,

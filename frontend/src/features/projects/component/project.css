@@ -1,10 +1,8 @@
 /* project card css */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(280px, 1fr)
-  );
+  grid-template-columns: repeat(auto-fill,
+      minmax(280px, 1fr));
   gap: 20px;
 }
 
@@ -130,6 +128,7 @@
   justify-content: flex-end;
   gap: 12px;
 }
+
 .create-btn {
   background: #2563EB;
   color: #FFFFFF;
@@ -137,13 +136,14 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
 .create-btn.disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
 .cancel-btn {
-  background: #F3F4F6 ;
+  background: #F3F4F6;
   color: #374151;
   padding: 10px 16px;
   border-radius: 6px;
@@ -314,7 +314,7 @@
   cursor: pointer;
 }
 
-.project-details-header{
+.project-details-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -358,6 +358,7 @@
 .delete-project-btn:hover {
   background: #fca5a5;
 }
+
 /* For Edit project modal */
 .modal-content {
   width: 100%;
@@ -373,6 +374,7 @@
   font-size: 13px;
   margin-top: 4px;
 }
+
 .api-error {
   padding: 10px;
   margin-bottom: 16px;
@@ -388,6 +390,7 @@
   font-weight: bold;
   margin-bottom: 12px;
 }
+
 #delete-project-description {
   font-size: 14px;
   color: #6b7280;
@@ -408,7 +411,7 @@
 }
 
 /* project filters css */
-.project-filters{
+.project-filters {
   display: flex;
   gap: 12px;
   margin-bottom: 20px;
@@ -421,8 +424,10 @@
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  background-color: #6c757d; /* Neutral gray */
-  color: #ffffff;            /* White text */
+  background-color: #6c757d;
+  /* Neutral gray */
+  color: #ffffff;
+  /* White text */
 }
 
 /* pagination - css */

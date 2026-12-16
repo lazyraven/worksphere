@@ -27,7 +27,7 @@ const DeleteProjectModal = (({ isOpen, onClose, project, onConfirm, deleting, de
                 <div className="modal-actions">
                     <button type="button" className="cancel-btn" onClick={onClose} disabled={deleting}>Cancel</button>
                     <button type="button" className="delete-project-btn" onClick={onConfirm}
-                    disabled={deleting}
+                        disabled={deleting}
                     >{deleting ? 'Deleting...' : 'Delete Project'}</button>
                 </div>
             </div>
