@@ -19,7 +19,7 @@ const escapeRegex = (value)=>{
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 export const getAllProject = async (userId, filters={}) => {
-    const {search, status, sortBy, order} = filters;
+    const {search, status, sortBy, order, page=1, limit=10,} = filters;
     const allowedStatuses = [
         'planning',
         'active',
@@ -68,10 +68,14 @@ export const getAllProject = async (userId, filters={}) => {
     const sortOptions =  {
         [normalizedSortBy]: normalizedOrder
     }
+
+    const skip = (page-1)*limit;
     const projects = await Project.find(query)
         .populate('owner', 'name email avatar')
         .populate('members', 'name email avatar')
         .sort(sortOptions)
+        .skip(skip)
+        .limit(limit);
 
     return projects;
 }
