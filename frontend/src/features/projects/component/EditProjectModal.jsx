@@ -100,7 +100,7 @@ const EditProjectModal = ({ isOpen, onClose, project, onProjectUpdated }) => {
             >
                 <div className="modal-header">
                     <div className="project-modal-header">
-                    <h2 id="edit-project-title">Edit Project</h2>
+                        <h2 id="edit-project-title">Edit Project</h2>
                         <button type="button"
                             onClick={onClose}
                             aria-label="Close modal"
@@ -142,7 +142,9 @@ const EditProjectModal = ({ isOpen, onClose, project, onProjectUpdated }) => {
                         <button type="button" onClick={onClose} disabled={saving}>
                             Cancel
                         </button>
-                        <button type="submit" disabled={saving || !hasChange}>{saving ? 'Saving...' : 'Save Changes'}</button>
+                        <button type="submit" className={saving || !hasChange ? 'create-btn disabled' : 'create-btn'} disabled={saving || !hasChange}>
+                            {saving ? 'Saving...' : 'Save Changes'}
+                        </button>
                     </div>
                 </form>
             </div>

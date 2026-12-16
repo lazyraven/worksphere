@@ -1,5 +1,5 @@
 import './project.css';
-const ProjectPagination = ({pagination, onPageChange }) => {
+const ProjectPagination = ({ pagination, onPageChange }) => {
     const { currentPage,
         totalPages,
         totalProjects,
@@ -22,9 +22,9 @@ const ProjectPagination = ({pagination, onPageChange }) => {
                 <button type="button" disabled={!hasPreviousPage}
                     onClick={() => onPageChange(currentPage - 1)}>Previous</button>
 
-            <span>{currentPage} / {totalPages}</span>
+                <span>{currentPage} / {totalPages}</span>
 
-            <button type="button" disabled={!hasNextPage} onClick={() => onPageChange(currentPage + 1)}>Next</button>
+                <button type="button" disabled={!hasNextPage} onClick={() => onPageChange(currentPage + 1)}>Next</button>
             </div>
         </div>
     )

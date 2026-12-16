@@ -1,7 +1,7 @@
 import { useState } from 'react'
 // import FormField from '../../../components/forms/FormField';
 import { validateProject } from '../../../utils/projectValidation';
-import {apiRequest} from '../../../services/api'
+import { apiRequest } from '../../../services/api'
 import './project.css';
 
 const CreateProjectModal = ({ isOpen, onClose, onProjectCreated }) => {
@@ -54,7 +54,7 @@ const CreateProjectModal = ({ isOpen, onClose, onProjectCreated }) => {
                 status: 'planning'
             })
             setErrors({}),
-            onClose();
+                onClose();
         } catch (error) {
             setApiError(error.message || 'Failed to create project')
         } finally {
@@ -127,10 +127,10 @@ const CreateProjectModal = ({ isOpen, onClose, onProjectCreated }) => {
                         </div>
                     </div>
                     <div className="project-modal-footer">
-                        <button type="button" onClick={onClose} disabled={saving}>
+                        <button className="cancel-btn" type="button" onClick={onClose} disabled={saving}>
                             Cancel</button>
-                        <button type='submit' disabled={saving}>
-                             {saving ? 'Creating....' : 'Create Project'} </button>
+                        <button className="create-btn" type='submit' disabled={saving}>
+                            {saving ? 'Creating....' : 'Create Project'} </button>
                     </div>
 
                     {apiError && <p className='field-error' role='alert'>{apiError}</p>}

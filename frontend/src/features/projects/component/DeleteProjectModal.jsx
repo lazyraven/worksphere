@@ -1,4 +1,5 @@
 
+import './project.css';
 
 const DeleteProjectModal = (({ isOpen, onClose, project, onConfirm, deleting, deleteError }) => {
     if (!isOpen) {
@@ -18,15 +19,15 @@ const DeleteProjectModal = (({ isOpen, onClose, project, onConfirm, deleting, de
 
                 <p id="delete-project-description">
                     Are you sure you want to delete
-                    <strong>{project?.name}</strong>
+                    <strong> {project?.name} </strong>
                     This action cannot be undone.
                 </p>
 
                 {deleteError && (<p className='api-error' role="alert">{deleteError}</p>)}
                 <div className="modal-actions">
-                    <button type="button" onClick={onClose} disabled={deleting}>Cancel</button>
+                    <button type="button" className="cancel-btn" onClick={onClose} disabled={deleting}>Cancel</button>
                     <button type="button" className="delete-project-btn" onClick={onConfirm}
-                    disabled={deleting}
+                        disabled={deleting}
                     >{deleting ? 'Deleting...' : 'Delete Project'}</button>
                 </div>
             </div>

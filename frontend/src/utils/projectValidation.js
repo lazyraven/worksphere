@@ -5,12 +5,12 @@ export const validateProject = (formData) => {
     const name = formData.name.trim();
     const description = formData.description.trim();
 
-   const allowedStatuses = [
-    'planning',
-    'active',
-    'on-hold',
-    'completed',
-  ];
+    const allowedStatuses = [
+        'planning',
+        'active',
+        'on-hold',
+        'completed',
+    ];
 
     // Project name validation
     if (!name) {

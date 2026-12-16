@@ -4,7 +4,7 @@ import { apiRequest } from '../services/api';
 import ProjectCard from '../features/projects/component/ProjectCard'
 import CreateProjectModal from '../features/projects/component/CreateProjectModal';
 import ProjectFilters from '../features/projects/component/ProjectFilters';
-import {buildProjectQueryParams} from '../features/projects/utils/projectQueryParams';
+import { buildProjectQueryParams } from '../features/projects/utils/projectQueryParams';
 import useDebounce from '../hooks/useDebounce';
 import ProjectPagination from '../features/projects/component/ProjectPagination';
 
@@ -31,12 +31,12 @@ const Projects = () => {
     const [limit, setLimit] = useState(10)
 
     const [pagination, setPagination] = useState({
-        currentPage:1,
-        totalPages:0,
-        totalProjects:0,
-        limit:10,
-        hasNextPage:false,
-        hasPreviousPage:false
+        currentPage: 1,
+        totalPages: 0,
+        totalProjects: 0,
+        limit: 10,
+        hasNextPage: false,
+        hasPreviousPage: false
     })
     // console.log(
     //     buildProjectQueryParams({
@@ -50,16 +50,15 @@ const Projects = () => {
     //   search: '',
     //   status: '',
     // }));
-    
-    const fetchProjects = async (filters={}) => {
+
+    const fetchProjects = async (filters = {}) => {
         try {
             setLoading(true);
             setError('')
             const queryString = buildProjectQueryParams(filters);
 
             const response = await apiRequest(`/projects?${queryString}`);
-            const result = response.data; 
-            console.log("result", result)
+            const result = response.data;
             setProjects(result.projects);// backend changes so we updated this..while adding pagination in backend query
             setPagination(result.pagination);
 
@@ -99,8 +98,7 @@ const Projects = () => {
                         signal: controller.signal
                     }
                 );
-                 const result = response.data; 
-                console.log("result", result)
+                const result = response.data;
                 setProjects(result.projects);
                 setPagination(result.pagination)
             } catch (error) {
@@ -126,11 +124,11 @@ const Projects = () => {
         };
     }, [debounceSearch, status, sortBy, order, page, limit]);
 
-    const handleResetFilters  = ()=>{
+    const handleResetFilters = () => {
         setSearch('');
         setStatus('')
         setSortBy('createdAt');
-        setSearch('desc')
+        setOrder('desc')
     }
 
     const handleSearchChange = (value) => {
@@ -158,9 +156,24 @@ const Projects = () => {
     }
     return (
         <div>
-              {!loading && !error && (
+            <div className='projects-page'>
+                <div className="projects-headers">
+                    <div>
+                        <h1>Projects</h1>
+                        <p>Manage and track all your projects in one place.</p>
+                    </div>
+                    <div className="projects-actions">
+                        <button type='button' onClick={() => setIsCreateModalOpen(true)}>
+                            + Create Project
+                        </button>
+                        <button onClick={backToDashboard}>Back to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+
+            {!loading && !error && (
                 <p>Showing {projects.length}{' '}
-                {projects.length === 1 ? 'project' : 'projects'}
+                    {projects.length === 1 ? 'project' : 'projects'}
                 </p>
             )}
             {projects.length === 0 && !loading && !error && (
@@ -220,47 +233,9 @@ const Projects = () => {
                     onPageChange={handlePageChange}
                 />
             )}
-            <div className='projects-page'>
-                <div className="projects-headers">
-                    <div>
-                        <h1>Projects</h1>
-                        <p>Manage and track all your projects in one place.</p>
-                    </div>
-                    <button type='button' onClick={()=> setIsCreateModalOpen(true)}>
-                        +Create Project
-                    </button>
-                </div>
-
-                <button onClick={backToDashboard}>Back to Dashboard</button>
-                {projects.map((project) => (
-                    <div key={project.id}>
-                        <h3>ProjectName: {project.name}</h3>
-                        <h3>Description: {project.description}</h3>
-
-                        <Link to={`/projects/${project.id}`}>
-                            View Project
-                        </Link>
-                    </div>
-
-                )
-                )}
-
-                <div className="projects-content">
-                    <p>Your projects will appear here.</p>
-                </div>
-
-                <div className="project-content">
-                    {loading && <p>Loading projects....</p>}
-                    {error && <p>{error}</p>}
-
-                    {!loading && !error && !projects.length === 0 && (<p>No projects found. Create your first project.</p>)}
-
-                    {!loading && !error && projects.length > 0 && (<p>Total Projects: {projects.length} </p>)}
-                </div>
-            </div>
-            <CreateProjectModal isOpen={isCreateModalOpen} onClose={()=>setIsCreateModalOpen(false)}
+            <CreateProjectModal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}
                 onProjectCreated={handleProjectCreated}
-                />
+            />
         </div>
     )
 }

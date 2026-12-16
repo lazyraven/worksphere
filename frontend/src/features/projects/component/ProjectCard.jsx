@@ -1,5 +1,5 @@
 import './project.css';
-import {useNavigate} from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const statusStyles = {
     planning: 'status-planning',
@@ -18,25 +18,25 @@ const ProjectCard = (({ project }) => {
 
     const navigate = useNavigate();
 
-    const handleClickCard = ()=>{
+    const handleClickCard = () => {
         navigate(`/projects/${project._id}`)
     }
     return (
         <article className="project-card"
-        onClick={handleClickCard}
-        role='link'
-        tabIndex={0}
-        onKeyDown={(event)=>{
-            if(event.key === 'Enter'){
-                handleClickCard();
-            }
-        }}
+            onClick={handleClickCard}
+            role='link'
+            tabIndex={0}
+            onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                    handleClickCard();
+                }
+            }}
         >
             <div className="project-card-header">
                 <h3>Name: {name}</h3>
 
                 <span className={`project-status ${statusStyles[status] || ''}`}>
-                   Status:  {statusLabel}
+                    Status:  {statusLabel}
                 </span>
             </div>
 

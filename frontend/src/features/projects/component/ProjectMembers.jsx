@@ -1,4 +1,4 @@
-const ProjectMembers = ({ members } = [], ownerId ) => {
+const ProjectMembers = ({ members } = [], ownerId) => {
 
     return (
         <section className="project-members">
