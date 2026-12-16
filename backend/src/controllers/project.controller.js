@@ -22,16 +22,32 @@ export const createProject = async (req, res, next) => {
 export const getAllProject = async (req, res, next) => {
     try {
         const userId = req.userId;
-        const {search, status, sortBy, order} = req.query;
-        const filters = {
-            search, status, sortBy, order
+        const {search, status, sortBy, order, page='1', limit='10'} = req.query;
+        const parsedPage = Number(page);
+        const parsedLimit = Number(limit);
+
+        if (!Number.isInteger(parsedPage) || parsedPage < 1) {
+            const error = new Error('Page must be positive number')
+            error.statusCode = 400;
+            throw error;
         }
 
+        if(!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 100){
+            const error = new Error('Limit must be between 1 and 100');
+            error.statusCode = 400;
+            throw error;
+        }
+        const filters = {
+            search, status, sortBy, order,
+            page: parsedPage,
+            limit:parsedLimit
+        }
+         
         const projects = await getAllProjectsService(userId, filters);
         return res.status(200).json({
             success: true,
             message: 'Projects fetched successfully',
-            count: projects.length,
+            // count: projects.length,
             data: projects
         })
     } catch (err) {

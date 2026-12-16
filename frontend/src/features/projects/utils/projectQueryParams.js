@@ -2,7 +2,9 @@ export const buildProjectQueryParams = ({
     search = '',
     status = '',
     sortBy = 'createdAt',
-    order = 'desc'
+    order = 'desc',
+    page=1,
+    limit=10
 }) => {
     const params = new URLSearchParams();
 
@@ -14,6 +16,8 @@ export const buildProjectQueryParams = ({
     }
     params.set('sortBy', sortBy);
     params.set('order', order);
+    params.set('page', page);
+    params.set('limit', limit);
 
     return params.toString();
 }

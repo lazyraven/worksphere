@@ -19,7 +19,7 @@ const escapeRegex = (value)=>{
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 export const getAllProject = async (userId, filters={}) => {
-    const {search, status, sortBy, order} = filters;
+    const {search, status, sortBy, order, page=1, limit=10,} = filters;
     const allowedStatuses = [
         'planning',
         'active',
@@ -68,12 +68,41 @@ export const getAllProject = async (userId, filters={}) => {
     const sortOptions =  {
         [normalizedSortBy]: normalizedOrder
     }
-    const projects = await Project.find(query)
-        .populate('owner', 'name email avatar')
-        .populate('members', 'name email avatar')
-        .sort(sortOptions)
 
-    return projects;
+    const skip = (page-1)*limit;
+    // Currently, you return the paginated projects directly.
+    // We now need two database operations:
+    // Add Pagination Metadata to API Response
+    const [projects, totalProjects] = await Promise.all([
+        Project.find(query)
+            .populate('owner', 'name email avatar')
+            .populate('members', 'name email avatar')
+            .sort(sortOptions)
+            .skip(skip)
+            .limit(limit),
+
+        Project.countDocuments(query)
+    ])
+ 
+    const totalPages = Math.ceil(totalProjects / limit);
+    return {
+        projects,
+        pagination: {
+            currentPage: page,
+            totalPages,
+            totalProjects,
+            limit,
+            haNextPage: page < totalPages,
+            hasPreviousPage: page > 1 & totalPages > 0,
+        }
+    }
+    // const projects = await Project.find(query)
+    //     .populate('owner', 'name email avatar')
+    //     .populate('members', 'name email avatar')
+    //     .sort(sortOptions)
+    //     .skip(skip)
+    //     .limit(limit);
+    // return projects;
 }
 
 export const getProjectById = async (projectId, userId) => {
