@@ -38,7 +38,7 @@ export const getAllTask = async (req, res, next) => {
 
 export const getTaskById = async (req, res, next) => {
     try {
-        const {taskId} = req.params;
+        const { taskId } = req.params;
         const task = await getTaskByIdService(taskId, req.userId);
 
         res.status(200).json({
@@ -53,14 +53,14 @@ export const getTaskById = async (req, res, next) => {
 export const updateTask = (req, res, next){
     try {
         const { taskId } = query.paarms;
-const allowedFields = [
-      'title',
-      'description',
-      'assignedTo',
-      'status',
-      'priority',
-      'dueDate',
-    ];
+        const allowedFields = [
+            'title',
+            'description',
+            'assignedTo',
+            'status',
+            'priority',
+            'dueDate',
+        ];
         const updates = {}
 
         allowedFields.forEach((field) => {
@@ -86,17 +86,16 @@ const allowedFields = [
         next(error)
     }
 }
-export const deleteTask = (req, res, next)=>{
-    try{
-        const {taskId} = req.params;
+
+export const deleteTask = (req, res, next) => {
+    try {
+        const { taskId } = req.params;
         const result = await deleteTaskService(taskId, req.userId);
         res.status(200).json({
             success: true,
-            message: result.message
+            message: result.message,
         })
-
-    }catch(error){
+    } catch (error) {
         next(error)
-
     }
 }
