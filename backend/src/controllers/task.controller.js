@@ -50,7 +50,7 @@ export const getTaskById = async (req, res, next) => {
     }
 }
 
-export const updateTask = (req, res, next){
+export const updateTask = (req, res, next)=>{
     try {
         const { taskId } = query.paarms;
         const allowedFields = [
