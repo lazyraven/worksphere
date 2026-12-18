@@ -6,7 +6,7 @@ import User from '../models/User.js';
 
 // Find a project accessible to the authenticated user.
 const getAccessibleProject = async (projectId, userId) => {
-    if (!mongoose.isValidateObjectId(projectId)) {
+    if (!mongoose.isValidObjectId(projectId)) {
         const error = new Error('Invalid project ID');
         error.statusCode = 400;
         throw error;
@@ -66,7 +66,7 @@ export const createTask = async (userId, taskData) => {
     const project = await getAccessibleProject(projectId, userId)
 
     // 2. Validate assignee.
-    const valideAssignee = await validateAssignee(assignedTo, project);
+    const validAssignee = await validateAssignee(assignedTo, project);
 
     // 3. Create task.
     const task = await Task.create({
@@ -84,7 +84,7 @@ export const createTask = async (userId, taskData) => {
 }
 
 // getAll tasks
-export const getAllTasks = async (uerId, filters = {}) => {
+export const getAllTasks = async (userId, filters = {}) => {
     const { projectId } = filters;
     // Find projects accessible to the authenticated user.
     const accessibleProjects = await Project.find({
@@ -103,7 +103,7 @@ export const getAllTasks = async (uerId, filters = {}) => {
 
     // optional project filters
     if (projectId) {
-        if (!mongoose.isValidateObjectId(projectId)) {
+        if (!mongoose.isValidObjectId(projectId)) {
             const error = new Error('Invalid project id');
             error.statusCode = 400;
             throw error;
@@ -132,7 +132,7 @@ export const getAllTasks = async (uerId, filters = {}) => {
 export const getTaskById = async (taskId, userId) => {
 
     // 1. Validate task Id
-    if (!mongoose.validateObjectId(taskId)) {
+    if (!mongoose.isValidObjectId(taskId)) {
         const error = new Error('Invalid task ID');
         error.statusCode = 400;
         throw error;
@@ -178,7 +178,7 @@ export const getTaskById = async (taskId, userId) => {
 
 export const updateTask = async (taskId, userId, updates) => {
     //1. validate task ID
-    if (!mongoose.validateObjectId(taskId)) {
+    if (!mongoose.isValidObjectId(taskId)) {
         const error = new Error('Invalid task ID');
         error.statusCode = 400;
         throw error;
@@ -246,7 +246,7 @@ export const updateTask = async (taskId, userId, updates) => {
 
 export const deleteTask = async (taskId, userId) => {
     // 1. Validate task ID
-    if (!mongoose.validateObjectId(taskId)) {
+    if (!mongoose.isValidObjectId(taskId)) {
         const error = new Error('Invalid task ID');
         error.statusCode = 400;
         throw error;

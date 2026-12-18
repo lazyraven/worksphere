@@ -50,7 +50,7 @@ export const getTaskById = async (req, res, next) => {
     }
 }
 
-export const updateTask = (req, res, next)=>{
+export const updateTask = async (req, res, next)=>{
     try {
         const { taskId } = query.paarms;
         const allowedFields = [
@@ -87,7 +87,7 @@ export const updateTask = (req, res, next)=>{
     }
 }
 
-export const deleteTask = (req, res, next) => {
+export const deleteTask = async (req, res, next) => {
     try {
         const { taskId } = req.params;
         const result = await deleteTaskService(taskId, req.userId);
