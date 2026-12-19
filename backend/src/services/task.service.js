@@ -31,7 +31,7 @@ const validateAssignee = async (assignedTo, project) => {
         return null;
     }
 
-    if (!mongoose.isValidatObjectId(assignedTo)) {
+    if (!mongoose.isValidObjectId(assignedTo)) {
         const error = new Error('Invalid assignee ID');
         error.statusCode = 400;
         throw error;
@@ -60,7 +60,7 @@ const validateAssignee = async (assignedTo, project) => {
 
 // Create a new task.
 export const createTask = async (userId, taskData) => {
-    const { title, description, project: projectId, assignedTo, status, priority, dueDate } = taskData;
+    const { title, description, projectId, assignedTo, status, priority, dueDate } = taskData;
 
     // 1. Verify project access.
     const project = await getAccessibleProject(projectId, userId)
@@ -201,7 +201,7 @@ export const updateTask = async (taskId, userId, updates) => {
     // check update permission
 
     const isProjectOwner = project.owner.toString() === userId.toString();
-    const isTaskCreator = task.createdByt.toString() === userId.toString();
+    const isTaskCreator = task.createdBy.toString() === userId.toString();
     const isAssignedUser = task.assignedTo?.toString() === userId.toString();
 
     if (!isProjectOwner && !isTaskCreator && !isAssignedUser) {
