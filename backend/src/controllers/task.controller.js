@@ -52,7 +52,7 @@ export const getTaskById = async (req, res, next) => {
 
 export const updateTask = async (req, res, next)=>{
     try {
-        const { taskId } = query.paarms;
+        const { taskId } = req.params;
         const allowedFields = [
             'title',
             'description',

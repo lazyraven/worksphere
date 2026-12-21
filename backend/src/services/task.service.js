@@ -205,7 +205,7 @@ export const updateTask = async (taskId, userId, updates) => {
     const isAssignedUser = task.assignedTo?.toString() === userId.toString();
 
     if (!isProjectOwner && !isTaskCreator && !isAssignedUser) {
-        const error = new Error('You do nott have Permissions to update this task');
+        const error = new Error('You do nott have permissions to update this task');
         error.statusCode = 404;
         throw error;
     }
@@ -237,7 +237,7 @@ export const updateTask = async (taskId, userId, updates) => {
     // 7. Return populate task
     await task.populate([
         { path: 'project', select: 'name status' },
-        { path: 'createdBY', select: 'name email avatar' },
+        { path: 'createdBy', select: 'name email avatar' },
         { path: 'assignedTo', select: 'name email avatar' },
     ]);
 
