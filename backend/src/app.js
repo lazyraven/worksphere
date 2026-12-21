@@ -5,6 +5,7 @@ import authRoutes from './routes/auth.routes.js'
 import profileRoutes from './routes/profile.routes.js'
 import { errorHandler } from './middleware/error.middleware.js';
 import projectRoutes from './routes/project.routes.js';
+import taskRoutes from './/routes/task.routes.js'
 const app = express();
 
 app.use(cors());
@@ -19,7 +20,8 @@ app.get('/', (req, res) => {
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
-app.use('/api/projects', projectRoutes)
+app.use('/api/projects', projectRoutes);
+app.use('/api/tasks', taskRoutes );
 
 app.use(errorHandler)
 export default app;
