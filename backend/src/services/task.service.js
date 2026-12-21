@@ -130,42 +130,50 @@ export const getAllTasks = async (userId, filters = {}) => {
 }
 
 export const getTaskById = async (taskId, userId) => {
-// 1. Validate task ID.
-if (!mongoose.isValidObjectId(taskId)) {
-const error = new Error('Invalid task ID');
-error.statusCode = 400;
-throw error;
-}
-// 3. Understand the important concepts
-// A. Find a task by ID
-// MongoDB searches for a document using its _id.
-// 2. Find the task.
-const task = await Task.findById(taskId)
-.populate('project', 'name status owner members')
-.populate('createdBy', 'name email avatar')
-.populate('assignedTo', 'name email avatar');
-// 3. Check whether the task exists.
-if (!task) {
-const error = new Error('Task not found');
-error.statusCode = 404;
-throw error;
-}
-// 4. Verify project access.
-const project = task.project;
-const hasAccess =
-project.owner.toString() === userId.toString() ||
-project.members.some(
-(memberId) =>
-memberId.toString() === userId.toString()
-);
-if (!hasAccess) {
-const error = new Error(
-'You do not have permission to view this task'
-);
-error.statusCode = 403;
-throw error;
-}
-return task;
+    // 1. Validate task ID.
+    if (!mongoose.isValidObjectId(taskId)) {
+        const error = new Error('Invalid task ID');
+        error.statusCode = 400;
+        throw error;
+    }
+    // 3. Understand the important concepts
+    // A. Find a task by ID
+    // MongoDB searches for a document using its _id.
+    // 2. Find the task.
+    const task = await Task.findById(taskId)
+        .populate('project', 'name status owner members')
+        .populate('createdBy', 'name email avatar')
+        .populate('assignedTo', 'name email avatar');
+    // 3. Check whether the task exists.
+    if (!task) {
+        const error = new Error('Task not found');
+        error.statusCode = 404;
+        throw error;
+    }
+
+    // If the referenced project has been deleted,check immediately after finding the task:
+    // task.project may be  null 
+    if (!task.project) {
+        const error = new Error('Associated project not found');
+        error.statusCode = 404;
+        throw error;
+    }
+    // 4. Verify project access.
+    const project = task.project;
+    const hasAccess =
+        project.owner.toString() === userId.toString() ||
+        project.members.some(
+            (memberId) =>
+                memberId.toString() === userId.toString()
+        );
+    if (!hasAccess) {
+        const error = new Error(
+            'You do not have permission to view this task'
+        );
+        error.statusCode = 403;
+        throw error;
+    }
+    return task;
 };
 
 export const updateTask = async (taskId, userId, updates) => {
