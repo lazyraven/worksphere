@@ -26,7 +26,7 @@ function App() {
           <Route path='/tasks' element={<Tasks />} />
           <Route path='/analytics' element={<Analytics />} />
           <Route path='/settings' element={<Settings />} />
-          <Route path='/analytics' element={<Projects />} />
+          <Route path='/projects' element={<Projects />} />
           <Route path='/reports' element={<Reports />} />
           <Route path='/profile' element={<Profile />} />
           <Route path='/projects/:projectId' element={<ProjectDetails />} />
