@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from '../services/api.js';
 import '../features/tasks/tasks.css';
+import TaskCard  from "../features/tasks/component/TaskCard.jsx";
 
 function Tasks() {
     const [tasks, setTasks] = useState([]);
@@ -83,36 +84,7 @@ function Tasks() {
                 <div className="tasks-list">
                     {tasks.map((task) =>
                         <div>
-                            <article className="task-item" key={task._id}>
-                                <div className="task-item-header">
-                                    <h3>{task.title}</h3>
-                                    <span className={`task-priority priority-${task.priority}`}>
-                                        {task.priority}
-                                    </span>
-                                </div>
-
-                                <p className="task-description">
-                                    {task.description || 'No description provided.'}
-                                </p>
-
-                                <div className="task-meta">
-                                    <span>
-                                        Status: {task.status}
-                                    </span>
-
-                                    <span>
-                                        Project: {task.project?.name || 'Unknown project'}
-                                    </span>
-
-                                    <span>
-                                        Assigned to: {task.assignedTo?.name || 'Unassigned'}
-                                    </span>
-
-                                    <span>
-                                        Due: {formatDate(task.dueDate)}
-                                    </span>
-                                </div>
-                            </article>
+                            <TaskCard key={task._id} task={task}/>
                         </div>
                     )}
                 </div>

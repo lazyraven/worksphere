@@ -106,3 +106,25 @@
   border: 1px dashed #d1d5db;
   border-radius: 10px;
 }
+
+/* for TaskCard component */
+
+.task-status {
+  font-weight: 600;
+}
+
+.status-todo {
+  color: #64748b;
+}
+
+.status-in-progress {
+  color: #2563eb;
+}
+
+.status-in-review {
+  color: #9333ea;
+}
+
+.status-completed {
+  color: #16a34a;
+}
