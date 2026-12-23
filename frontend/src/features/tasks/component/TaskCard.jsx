@@ -1,5 +1,7 @@
 
+import { useNavigate } from "react-router-dom";
 function TaskCard({ task }) {
+    const navigate = useNavigate();
     const formatDate = (date) => {
         if (!date) return 'No due date';
         const parsedDate = new Date(date);
@@ -20,7 +22,16 @@ function TaskCard({ task }) {
   };
     return (
         <div className="tasks-pages">
-            <article className="task-item" key={task._id}>
+            <article className="task-item" key={task._id}
+                onClick={() => navigate(`/tasks/${task._id}`)}
+                role='link'
+                onKeyDown={(event) => {
+                    if (event.key == 'Enter' || event.key == ' ') {
+                        event.preventDefault();
+                        navigate(`/tasks/${task._id}`)
+                    }
+                }}
+            >
                 <div className="task-item-header">
                     <h3>{task.title}</h3>
                     <span className={`task-priority priority-${task.priority}`}>

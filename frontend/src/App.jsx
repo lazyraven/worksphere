@@ -13,6 +13,7 @@ import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx'
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import Profile from './pages/Profile.jsx';
+import TaskDetailsPage from './pages/TaskDetailsPage.jsx'
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
           <Route path='/reports' element={<Reports />} />
           <Route path='/profile' element={<Profile />} />
           <Route path='/projects/:projectId' element={<ProjectDetails />} />
+          <Route path='tasks/:taskId' element={<TaskDetailsPage />}/>
         </Route>
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
