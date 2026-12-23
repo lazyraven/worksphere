@@ -1,20 +1,19 @@
 function TaskDetails({ task }) {
-
     const formatDate = (date) => {
+        if (!date) return 'No due date';
         const parsedDate = new Date(date);
 
         if (Number.isNaN(parsedDate.getTime())) {
             return 'Invalid Date'
         }
-        parsedDate.toLocaleDateString();
+        return parsedDate.toLocaleDateString();
     }
 
     const formatLabel = (value) => {
         if (!value) return 'N/A';
 
         return value.split('-')
-            .map((word) => (word.charAt(0).toUpperCase()) + word.slice(1))
-            .slice(1)
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
             .join(' ');
     }
 
